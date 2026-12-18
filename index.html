@@ -185,6 +185,7 @@
       --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
@@ -194,6 +195,27 @@
     }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    .topnav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; }
+    .nav-brand { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; letter-spacing: -0.01em; }
+    .nav-links {
+      display: flex; gap: 18px; font-size: 14px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { padding: 6px 0; }
+    .nav-links a:hover { color: var(--brand-dark); }
+    @media (max-width: 640px) {
+      .nav-brand { display: none; }
+      .nav-inner { min-height: 48px; }
+      .nav-links { gap: 16px; width: 100%; }
+    }
 
     header {
       background: #1C1917;
@@ -234,8 +256,23 @@
       border: 2px solid rgba(255,255,255,0.15);
     }
 
-    section { padding: 40px 0; }
+    section { padding: 40px 0; scroll-margin-top: 60px; }
     h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; letter-spacing: -0.01em; }
+    .section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .section-head h2 { margin-bottom: 0; }
+    .section-sub { font-size: 14px; color: var(--muted); }
+
+    .news-list { display: grid; gap: 12px; }
+    .news-card {
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand);
+      border-radius: var(--radius); padding: 20px 22px;
+    }
+    .news-card time {
+      display: inline-block; font-size: 13px; font-weight: 800; color: var(--brand-dark);
+      background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .news-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .news-card p { font-size: 15px; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
@@ -279,7 +316,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
 <header>
   <div class="wrap hero-grid">
@@ -298,8 +335,43 @@
   </div>
 </header>
 
+<nav class="topnav" aria-label="페이지 바로가기">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#top">반티엔야오카오위 동탄점</a>
+    <div class="nav-links">
+      <a href="#news">매장 소식</a>
+      <a href="#benefits">혜택·특선</a>
+      <a href="#menu">메뉴</a>
+      <a href="#space">매장 공간</a>
+      <a href="#info">이용 안내</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
 <main class="wrap">
-  <section>
+  <section id="news">
+    <div class="section-head">
+      <h2>매장 소식</h2>
+      <span class="section-sub">반티엔야오카오위 동탄점의 최근 소식</span>
+    </div>
+    <div class="news-list">
+      <!-- 새 소식은 이 주석 아래에 카드(article.news-card)를 복사해 맨 위에 추가하세요.
+      <article class="news-card">
+        <time datetime="YYYY-MM-DD">YYYY.MM.DD</time>
+        <h3>소식 제목</h3>
+        <p>손님께 전하는 매장 소식 본문</p>
+      </article>
+      -->
+      <article class="news-card">
+        <time datetime="2026-12-17">2026.12.17</time>
+        <h3>비 오는 날엔 뜨끈한 카오위</h3>
+        <p>어제부터 하루 종일 비가 내리더니 새벽까지 비가 이어졌어요. 이렇게 쌀쌀하고 빗소리 들리는 날엔 보글보글 끓는 마라·칭화지아오 카오위 국물이 유독 생각나죠. 오늘도 사리천국 셀프바와 함께 따뜻하게 준비해 두고 기다리고 있습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="benefits">
     <h2>동탄점 핵심 혜택 & 특선</h2>
     <div class="grid">
       <article class="card">
@@ -334,7 +406,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="menu">
     <h2>대표 카오위 메뉴 (43,000원)</h2>
     <div class="menu-photo-grid">
       <figure class="photo-card">
@@ -381,7 +453,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="space">
     <h2>매장 공간 · 셀프바</h2>
     <div class="menu-photo-grid">
       <figure class="photo-card">
@@ -407,7 +479,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="info">
     <h2>매장 이용 안내</h2>
     <table class="info-table">
       <tr>
@@ -437,7 +509,7 @@
     </table>
   </section>
 
-  <section>
+  <section id="faq">
     <h2>자주 묻는 질문 (FAQ)</h2>
     <div class="faq-list">
       <div class="faq-item">
